@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Single Row G+2 Villa | Bawabat Al Sharq | 5,000,000 AED</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#0B0B0C',
+            gold: '#D4AF37',
+            bronze: '#A07830',
+            'gold-light': '#F0D060',
+            'gold-dim': '#8B6914',
+            slate300: '#CBD5E1',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            heading: ['Cormorant Garamond', 'serif'],
+            body: ['Montserrat', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --bronze: #A07830;
+      --charcoal: #0B0B0C;
+      --gold-glow: 0 0 20px rgba(212,175,55,0.45), 0 0 60px rgba(212,175,55,0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0B0B0C;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.04;
+    }
+
+    /* TICKER */
+    .ticker-wrap {
+      background: linear-gradient(90deg, #0B0B0C 0%, #1a1500 50%, #0B0B0C 100%);
+      border-bottom: 1px solid rgba(212,175,55,0.3);
+      overflow: hidden;
+      white-space: nowrap;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker-scroll 28s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0 48px;
+    }
+    .ticker-dot {
+      color: var(--bronze);
+      margin: 0 8px;
+    }
+
+    /* HERO */
+    .hero-bg {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(212,175,55,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 80% 80%, rgba(160,120,48,0.05) 0%, transparent 60%),
+        linear-gradient(160deg, #111008 0%, #0B0B0C 40%, #080608 100%);
+      padding-top: 36px;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 79px,
+          rgba(212,175,55,0.025) 80px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 79px,
+          rgba(212,175,55,0.025) 80px
+        );
+      pointer-events: none;
+    }
+    .gold-line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+    .gold-line-long {
+      width: 200px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--bronze), transparent);
+      margin: 0 auto;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(212,175,55,0.4);
+      background: rgba(212,175,55,0.06);
+      backdrop-filter: blur(8px);
+      padding: 6px 20px;
+      border-radius: 100px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .price-tag {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: var(--gold-glow);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .hero-title strong {
+      font-weight: 700;
+      color: var(--gold);
+      font-style: italic;
+    }
+    .hero-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(212,175,55,0.25);
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      transition: all 0.3s ease;
+    }
+    .hero-pill:hover {
+      border-color: rgba(212,175,55,0.6);
+      background: rgba(212,175,55,0.08);
+      color: var(--gold);
+    }
+    .hero-pill svg { color: var(--gold); flex-shrink: 0; }
+
+    /* Scroll indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.5;
+      animation: fade-bob 2s ease-in-out infinite;
+    }
+    @keyframes fade-bob {
+      0%, 100% { opacity: 0.35; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.7; transform: translateX(-50%) translateY(6px); }
+    }
+    .scroll-cue span {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Entrance animations */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fade-up 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.75s; }
+    .delay-6 { animation-delay: 0.9s; }
+
+    /* SECTION HEADERS */
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* SPECS GRID */
+    .specs-section {
+      background: linear-gradient(180deg, #0B0B0C 0%, #0f0f08 50%, #0B0B0C 100%);
+      position: relative;
+    }
+    .specs-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--bronze), transparent);
+    }
+    .spec-card {
+      position: relative;
+      border: 1px solid rgba(212,175,55,0.2);
+      background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, rgba(0,0,0,0.3) 100%);
+      padding: 28px 20px;
+      border-radius: 4px;
+      text-align: center;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    .spec-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212,175,55,0.12) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .spec-card:hover {
+      border-color: rgba(212,175,55,0.55);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(212,175,55,0.1);
+    }
+    .spec-card:hover::before { opacity: 1; }
+    .spec-val {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .spec-unit {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-top: 4px;
+    }
+    .spec-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      margin-top: 10px;
+    }
+    .spec-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 6px rgba(212,175,55,0.4));
+    }
+  </style>
+</head>
+<body class="bg-charcoal">
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- FLOATING PREMIUM TICKER                             -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="ticker-wrap" role="marquee" aria-label="Property highlights">
+    <div class="ticker-track">
+      <span class="ticker-item">✦ Exclusive Resale <span class="ticker-dot">◆</span> Single Row Opportunity <span class="ticker-dot">◆</span> Bawabat Al Sharq <span class="ticker-dot">◆</span> 5,000,000 AED <span class="ticker-dot">◆</span> 4 Beds + Maid's Room <span class="ticker-dot">◆</span> Private Internal Elevator <span class="ticker-dot">◆</span> 5-Car Shaded Parking <span class="ticker-dot">◆</span> Roof Living Unit</span>
+      <span class="ticker-item">✦ Exclusive Resale <span class="ticker-dot">◆</span> Single Row Opportunity <span class="ticker-dot">◆</span> Bawabat Al Sharq <span class="ticker-dot">◆</span> 5,000,000 AED <span class="ticker-dot">◆</span> 4 Beds + Maid's Room <span class="ticker-dot">◆</span> Private Internal Elevator <span class="ticker-dot">◆</span> 5-Car Shaded Parking <span class="ticker-dot">◆</span> Roof Living Unit</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- HERO SECTION                                        -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="hero-bg" id="hero">
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto" style="padding-top:36px;">
+
+      <div class="fade-up delay-1" style="margin-bottom:28px;">
+        <span class="badge-pill">
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><circle cx="4" cy="4" r="4" fill="#D4AF37"/></svg>
+          Exclusive Resale — Bawabat Al Sharq, Abu Dhabi
+        </span>
+      </div>
+
+      <div class="gold-line fade-up delay-1" style="margin-bottom:28px;"></div>
+
+      <div class="fade-up delay-2" style="margin-bottom:6px;">
+        <p class="section-label">Luxury Residential Villa · G + 2 Floors</p>
+      </div>
+
+      <h1 class="hero-title fade-up delay-2" style="margin-bottom:18px;">
+        <strong>Single Row</strong> Privacy.<br/>
+        Elevated Living with a<br/>
+        <strong>Private Elevator</strong> &amp; <strong>Roof Retreat.</strong>
+      </h1>
+
+      <div class="gold-line-long fade-up delay-3" style="margin: 20px auto;"></div>
+
+      <div class="fade-up delay-3" style="margin-bottom:8px;">
+        <p class="hero-sub">Asking Price</p>
+      </div>
+      <div class="price-tag fade-up delay-3" style="margin-bottom:10px;">
+        AED 5,000,000
+      </div>
+      <div class="fade-up delay-4" style="margin-bottom:36px;">
+        <p class="hero-sub" style="color: var(--bronze); font-size: 12px;">956 AED / sqft &nbsp;·&nbsp; 5,230 sqft &nbsp;·&nbsp; Baniyas East, Abu Dhabi</p>
+      </div>
+
+      <!-- Hero pills -->
+      <div class="hero-pill-row fade-up delay-4">
+        <div class="hero-pill">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5V19a1 1 0 001 1h6v-6h4v6h6a1 1 0 001-1v-8.5M9 21V12h6v9M1 11l11-9 11 9"/></svg>
+          4 Beds + Maid's Room
+        </div>
+        <div class="hero-pill">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5a7.5 7.5 0 1115 0v1.5H4.5V10.5zM3 13.5h18M12 18v2m-3 0h6"/></svg>
+          5 Bathrooms
+        </div>
+        <div class="hero-pill">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          5,230 Sqft
+        </div>
+        <div class="hero-pill">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-7 9 7v10a1 1 0 01-1 1H4a1 1 0 01-1-1V10z"/><path d="M9 21V12h6v9"/></svg>
+          G + 2 Floors
+        </div>
+        <div class="hero-pill">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"/><path stroke-linecap="round" d="M12 6v2M12 16v2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
+          Private Elevator
+        </div>
+        <div class="hero-pill">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17H5a2 2 0 01-2-2V9a2 2 0 012-2h14a2 2 0 012 2v4m-5 4h-4m2-2v4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          5-Car Shaded Parking
+        </div>
+      </div>
+
+      <!-- CTA Hero buttons -->
+      <div class="fade-up delay-5" style="margin-top:44px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+        <a href="https://wa.me/963983025324?text=Good%20day%2C%20I%20am%20interested%20in%20the%20Single%20Row%20G%2B2%20Villa%20in%20Bawabat%20Al%20Sharq%20listed%20at%20AED%205%2C000%2C000.%20Kindly%20share%20availability%20and%20viewing%20details%20at%20your%20earliest%20convenience.%20Thank%20you." 
+           target="_blank"
+           style="display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,#D4AF37,#A07830); color:#0B0B0C; font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:16px 36px; border-radius:4px; text-decoration:none; box-shadow: 0 0 30px rgba(212,175,55,0.35); transition: all 0.3s ease;"
+           onmouseover="this.style.boxShadow='0 0 50px rgba(212,175,55,0.6)'; this.style.transform='translateY(-2px)'"
+           onmouseout="this.style.boxShadow='0 0 30px rgba(212,175,55,0.35)'; this.style.transform='translateY(0)'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.14 1.535 5.874L.057 23.886a.5.5 0 00.619.612l6.094-1.597A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882c-1.948 0-3.767-.53-5.321-1.455l-.38-.228-3.947 1.035 1.052-3.851-.249-.395A9.893 9.893 0 012.118 12C2.118 6.532 6.532 2.118 12 2.118S21.882 6.532 21.882 12 17.468 21.882 12 21.882z"/></svg>
+          WhatsApp — Book Viewing
+        </a>
+        <a href="#specs"
+           style="display:inline-flex; align-items:center; gap:10px; border: 1px solid rgba(212,175,55,0.4); color: var(--gold); font-family:'Montserrat',sans-serif; font-size:13px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; padding:16px 36px; border-radius:4px; text-decoration:none; background: rgba(212,175,55,0.06); transition: all 0.3s ease;"
+           onmouseover="this.style.background='rgba(212,175,55,0.12)'; this.style.borderColor='rgba(212,175,55,0.7)'"
+           onmouseout="this.style.background='rgba(212,175,55,0.06)'; this.style.borderColor='rgba(212,175,55,0.4)'">
+          Explore Features
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#D4AF37" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SPECS DASHBOARD                                     -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="specs-section py-24 px-6" id="specs">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">Property At A Glance</p>
+        <h2 class="section-title">The <em>Numbers</em> That Define Excellence</h2>
+        <div class="gold-line-long mt-5"></div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+
+        <div class="spec-card">
+          <div class="spec-icon">🏡</div>
+          <div class="spec-val">5,230</div>
+          <div class="spec-unit">sq.ft</div>
+          <div class="spec-label">Total Area</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">🛏</div>
+          <div class="spec-val">4+1</div>
+          <div class="spec-unit">rooms</div>
+          <div class="spec-label">Beds + Maid</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">🚿</div>
+          <div class="spec-val">5</div>
+          <div class="spec-unit">baths</div>
+          <div class="spec-label">Bathrooms</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">🏗</div>
+          <div class="spec-val">G+2</div>
+          <div class="spec-unit">floors</div>
+          <div class="spec-label">Structure</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">🚗</div>
+          <div class="spec-val">5</div>
+          <div class="spec-unit">cars</div>
+          <div class="spec-label">Shaded Parking</div>
+        </div>
+
+        <div class="spec-card">
+          <div class="spec-icon">💰</div>
+          <div class="spec-val" style="font-size:1.5rem;">956</div>
+          <div class="spec-unit">AED/sqft</div>
+          <div class="spec-label">Price Per Sqft</div>
+        </div>
+
+      </div>
+
+      <!-- Full price row -->
+      <div style="margin-top:20px; border: 1px solid rgba(212,175,55,0.3); background: linear-gradient(135deg, rgba(212,175,55,0.07) 0%, rgba(0,0,0,0.3) 100%); border-radius:4px; padding: 24px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+        <div>
+          <p style="font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--bronze); margin-bottom:6px;">Listing Price</p>
+          <p style="font-family:'Cinzel',serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; color:var(--gold); text-shadow: var(--gold-glow);">AED 5,000,000</p>
+        </div>
+        <div style="text-align:right;">
+          <p style="font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#CBD5E1; margin-bottom:4px;">Property Type</p>
+          <p style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:#fff; font-style:italic;">Single Row Luxury Villa — Excellent Condition</p>
+        </div>
+        <div>
+          <a href="https://wa.me/963983025324?text=Good%20day%2C%20I%20am%20interested%20in%20the%20Single%20Row%20G%2B2%20Villa%20in%20Bawabat%20Al%20Sharq%20listed%20at%20AED%205%2C000%2C000.%20Kindly%20share%20availability%20and%20viewing%20details%20at%20your%20earliest%20convenience.%20Thank%20you." 
+             target="_blank"
+             style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#D4AF37,#A07830);color:#0B0B0C;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:13px 28px;border-radius:4px;text-decoration:none;box-shadow:0 0 24px rgba(212,175,55,0.3);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.14 1.535 5.874L.057 23.886a.5.5 0 00.619.612l6.094-1.597A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882c-1.948 0-3.767-.53-5.321-1.455l-.38-.228-3.947 1.035 1.052-3.851-.249-.395A9.893 9.893 0 012.118 12C2.118 6.532 6.532 2.118 12 2.118S21.882 6.532 21.882 12 17.468 21.882 12 21.882z"/></svg>
+            Enquire Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- FEATURES ACCORDION / TABS                           -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <style>
+    .features-section {
+      background: linear-gradient(180deg, #0B0B0C 0%, #0d0d0a 100%);
+      position: relative;
+    }
+    .features-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--bronze), var(--gold), var(--bronze), transparent);
+    }
+    .tab-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(212,175,55,0.2);
+      border-bottom: none;
+      background: rgba(255,255,255,0.02);
+      color: #8B9AAA;
+      position: relative;
+      bottom: -1px;
+    }
+    .tab-btn.active {
+      background: rgba(212,175,55,0.1);
+      color: var(--gold);
+      border-color: rgba(212,175,55,0.5);
+      border-bottom: 1px solid #0d0d0a;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .accordion-item {
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 4px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+    .accordion-item.open {
+      border-color: rgba(212,175,55,0.4);
+    }
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.02);
+      transition: background 0.3s ease;
+      gap: 12px;
+    }
+    .accordion-header:hover, .accordion-item.open .accordion-header {
+      background: rgba(212,175,55,0.06);
+    }
+    .accordion-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .acc-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: rgba(212,175,55,0.05);
+    }
+    .acc-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .acc-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-top: 2px;
+    }
+    .acc-chevron {
+      color: var(--gold);
+      transition: transform 0.35s ease;
+      flex-shrink: 0;
+    }
+    .accordion-item.open .acc-chevron { transform: rotate(180deg); }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .accordion-body-inner {
+      padding: 0 22px 22px;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .feature-detail {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: #CBD5E1;
+      margin-top: 14px;
+    }
+    .feature-detail strong { color: var(--gold); font-weight: 600; }
+    .feat-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .feat-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+    .feat-bullets li::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 8px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    /* Community grid */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .community-card {
+      border: 1px solid rgba(212,175,55,0.18);
+      border-radius: 6px;
+      padding: 18px 16px;
+      background: rgba(212,175,55,0.04);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .community-card:hover {
+      border-color: rgba(212,175,55,0.45);
+      background: rgba(212,175,55,0.08);
+      transform: translateY(-3px);
+    }
+    .community-card .cc-icon { font-size: 26px; margin-bottom: 10px; }
+    .community-card .cc-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .community-card .cc-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      color: #CBD5E1;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+  </style>
+
+  <section class="features-section py-24 px-6" id="features">
+    <div class="max-w-5xl mx-auto">
+
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">Curated Property Details</p>
+        <h2 class="section-title">Every Space, <em>Masterfully Considered</em></h2>
+        <div class="gold-line-long mt-5"></div>
+      </div>
+
+      <!-- TAB BAR -->
+      <div style="display:flex; gap:0; flex-wrap:wrap; border-bottom: 1px solid rgba(212,175,55,0.3); margin-bottom: 28px;">
+        <button class="tab-btn active" onclick="switchTab('interior', this)">Interior Features</button>
+        <button class="tab-btn" onclick="switchTab('exterior', this)">Exterior &amp; Parking</button>
+        <button class="tab-btn" onclick="switchTab('community', this)">Community &amp; Location</button>
+      </div>
+
+      <!-- TAB: INTERIOR -->
+      <div class="tab-content active" id="tab-interior">
+
+        <!-- Accordion 1 -->
+        <div class="accordion-item open" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-header-left">
+              <div class="acc-icon">🛋</div>
+              <div>
+                <p class="acc-title">Living, Dining &amp; Modern Kitchen</p>
+                <p class="acc-subtitle">Ground Floor · Open-Plan Entertaining</p>
+              </div>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="accordion-body" style="max-height:400px;">
+            <div class="accordion-body-inner">
+              <p class="feature-detail">The ground floor presents a <strong>spacious, open-plan living and dining area</strong> designed for effortless entertaining and family living. Generous ceiling heights and a seamless flow create a sense of grandeur throughout. The <strong>modern kitchen</strong> is fully fitted with quality cupboards providing ample storage, blending aesthetic appeal with outstanding functionality.</p>
+              <ul class="feat-bullets">
+                <li>Expansive open-plan living room</li>
+                <li>Formal dining area with generous proportions</li>
+                <li>Fully fitted modern kitchen with cupboards</li>
+                <li>Premium flooring throughout ground floor</li>
+                <li>Abundant natural light &amp; ventilation</li>
+                <li>Dedicated laundry area with utility space</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-header-left">
+              <div class="acc-icon">🛏</div>
+              <div>
+                <p class="acc-title">4 Modern Bedrooms + Maid's Room</p>
+                <p class="acc-subtitle">Upper Floors · Refined Private Suites</p>
+              </div>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p class="feature-detail">Four <strong>well-proportioned, modern bedrooms</strong> spread across the upper floors offer peaceful retreat and privacy. Each room is thoughtfully finished with contemporary fittings. A <strong>dedicated maid's room</strong> provides complete household support with privacy and separation from the main living areas.</p>
+              <ul class="feat-bullets">
+                <li>4 spacious modern bedrooms</li>
+                <li>Master bedroom with ensuite bathroom</li>
+                <li>Dedicated maid's room with privacy</li>
+                <li>Generous built-in wardrobe space</li>
+                <li>Balcony access from upper bedrooms</li>
+                <li>5 fully modern bathrooms total</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-header-left">
+              <div class="acc-icon">🛗</div>
+              <div>
+                <p class="acc-title">Private Internal Elevator</p>
+                <p class="acc-subtitle">All Floors · Exclusive Residential Lift</p>
+              </div>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p class="feature-detail">A rare and highly coveted feature: a <strong>private internal elevator</strong> connecting all floors of the villa. This exclusive residential lift provides effortless vertical movement throughout the home — an exceptional convenience for families, and a hallmark of true <strong>luxury villa living</strong> in Abu Dhabi.</p>
+              <ul class="feat-bullets">
+                <li>Dedicated private elevator serving all floors</li>
+                <li>Smooth, quiet residential-grade operation</li>
+                <li>Rare feature at this price point in the area</li>
+                <li>Perfect for elderly family members &amp; accessibility</li>
+                <li>Adds significant long-term resale value</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 4 -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-header-left">
+              <div class="acc-icon">🏙</div>
+              <div>
+                <p class="acc-title">Converted Roof Living Unit</p>
+                <p class="acc-subtitle">Rooftop Level · Private Lounge with Bathroom</p>
+              </div>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p class="feature-detail">The rooftop has been <strong>fully converted into a self-contained living unit</strong> — a stunning retreat above the city. Complete with its own <strong>bathroom and shower</strong>, this versatile space can function as a guest suite, private entertainment lounge, home office, or Majlis-style gathering area. An extraordinary addition that sets this villa apart from every other listing in Bawabat Al Sharq.</p>
+              <ul class="feat-bullets">
+                <li>Fully converted rooftop living space</li>
+                <li>Complete with private bathroom &amp; shower</li>
+                <li>Ideal as guest suite or entertainment lounge</li>
+                <li>Stunning open-sky views of the district</li>
+                <li>Accessible via the internal elevator</li>
+                <li>Unique &amp; unmatched value addition</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 5 -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-header-left">
+              <div class="acc-icon">🧺</div>
+              <div>
+                <p class="acc-title">Maid's Room, Laundry &amp; Storage</p>
+                <p class="acc-subtitle">Utility Spaces · Practical Household Management</p>
+              </div>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p class="feature-detail">A fully <strong>dedicated maid's room</strong> with adjacent <strong>laundry area</strong> ensures your household runs seamlessly and quietly out of sight. Generous <strong>storage areas</strong> throughout the property mean no compromise on space — every belonging has its place in this meticulously designed home.</p>
+              <ul class="feat-bullets">
+                <li>Private, self-contained maid's room</li>
+                <li>Separate laundry room with utility connections</li>
+                <li>Dedicated storage area for household items</li>
+                <li>Thoughtful separation from main living areas</li>
+                <li>Supports comfortable full-time live-in help</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB: EXTERIOR -->
+      <div class="tab-content" id="tab-exterior">
+
+        <div class="accordion-item open" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-header-left">
+              <div class="acc-icon">🌿</div>
+              <div>
+                <p class="acc-title">Balcony, Terrace &amp; Private Garden</p>
+                <p class="acc-subtitle">Outdoor Living · Single Row Privacy Layout</p>
+              </div>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="accordion-body" style="max-height:400px;">
+            <div class="accordion-body-inner">
+              <p class="feature-detail">The <strong>Single Row</strong> positioning is the defining characteristic of this property — it ensures <strong>maximum privacy</strong> with no opposing villas facing your home. Enjoy your <strong>private garden</strong> and <strong>terraced balconies</strong> with unobstructed open vistas, creating a serene sanctuary for the whole family. This is the most sought-after configuration in Bawabat Al Sharq.</p>
+              <ul class="feat-bullets">
+                <li>Coveted single row — unmatched privacy</li>
+                <li>Spacious private garden to the rear</li>
+                <li>Balconies accessible from upper bedrooms</li>
+                <li>Open terrace ideal for outdoor dining</li>
+                <li>No opposing villas — open views preserved</li>
+                <li>Perfect for family outdoor entertaining</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-header-left">
+              <div class="acc-icon">🚗</div>
+              <div>
+                <p class="acc-title">5-Car Shaded Parking</p>
+                <p class="acc-subtitle">Covered Parking · Premium Residential Standard</p>
+              </div>
+            </div>
+            <svg class="acc-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p class="feature-detail">An exceptional <strong>5-car shaded parking</strong> allocation sets this villa far above the standard. In a city where covered parking is a premium, the ability to house an entire extended family's fleet under shade is an extraordinary advantage. Each parking space is <strong>fully covered</strong>, protecting your vehicles from Abu Dhabi's intense sun year-round.</p>
+              <ul class="feat-bullets">
+                <li>Shaded parking for up to 5 vehicles</li>
+                <li>Full sun protection — essential in Abu Dhabi climate</li>
+                <li>Ideal for large &amp; extended families</li>
+                <li>Secure, private parking within plot boundary</li>
+                <li>Rare offering significantly above average villa standard</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB: COMMUNITY -->
+      <div class="tab-content" id="tab-community">
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:#CBD5E1; line-height:1.8; margin-bottom:24px; font-style:italic;">Bawabat Al Sharq — meaning <span style="color:var(--gold);">"Gateway to the East"</span> — is one of Abu Dhabi's most established and sought-after family communities, celebrated for its calm suburban atmosphere, thoughtful urban planning, and exceptional quality of life.</p>
+        <div class="community-grid">
+          <div class="community-card">
+            <div class="cc-icon">🏫</div>
+            <p class="cc-title">Schools &amp; Nurseries</p>
+            <p class="cc-desc">Direct access to highly rated schools and early education nurseries within the district</p>
+          </div>
+          <div class="community-card">
+            <div class="cc-icon">🌳</div>
+            <p class="cc-title">Parks &amp; Open Spaces</p>
+            <p class="cc-desc">Beautifully landscaped parks and recreational open spaces ideal for families</p>
+          </div>
+          <div class="community-card">
+            <div class="cc-icon">🏪</div>
+            <p class="cc-title">Community Retail</p>
+            <p class="cc-desc">Neighbourhood retail centres, supermarkets, and convenience stores within easy reach</p>
+          </div>
+          <div class="community-card">
+            <div class="cc-icon">🕌</div>
+            <p class="cc-title">Mosques Nearby</p>
+            <p class="cc-desc">Multiple mosques conveniently located within walking distance of the community</p>
+          </div>
+          <div class="community-card">
+            <div class="cc-icon">🚦</div>
+            <p class="cc-title">Major Road Access</p>
+            <p class="cc-desc">Direct connectivity to Sheikh Mohammed Bin Zayed Road and Abu Dhabi arterials</p>
+          </div>
+          <div class="community-card">
+            <div class="cc-icon">👨‍👩‍👧‍👦</div>
+            <p class="cc-title">Family-Friendly District</p>
+            <p class="cc-desc">Calm, safe, and well-established suburban environment perfect for family life</p>
+          </div>
+          <div class="community-card">
+            <div class="cc-icon">🏥</div>
+            <p class="cc-title">Healthcare Facilities</p>
+            <p class="cc-desc">Clinics, pharmacies, and hospitals within a short commute from Baniyas East</p>
+          </div>
+          <div class="community-card">
+            <div class="cc-icon">📍</div>
+            <p class="cc-title">Baniyas East, Abu Dhabi</p>
+            <p class="cc-desc">Strategically located in a prestigious, growing sub-district of central Abu Dhabi</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- WHY THIS VILLA SECTION                              -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <style>
+    .why-section {
+      background: linear-gradient(180deg, #0d0d0a 0%, #0B0B0C 100%);
+      position: relative;
+    }
+    .why-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .why-card {
+      position: relative;
+      padding: 32px 24px;
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.015);
+      transition: all 0.4s ease;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .why-card:hover {
+      border-color: rgba(212,175,55,0.4);
+      background: rgba(212,175,55,0.04);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 50px rgba(0,0,0,0.4);
+    }
+    .why-card:hover::before { opacity: 1; }
+    .why-num {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(212,175,55,0.12);
+      line-height: 1;
+      margin-bottom: 12px;
+      transition: color 0.3s ease;
+    }
+    .why-card:hover .why-num { color: rgba(212,175,55,0.22); }
+    .why-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .why-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      color: #94A3B8;
+      line-height: 1.8;
+    }
+    .why-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 12px;
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 100px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(212,175,55,0.05);
+    }
+
+    /* CONTACT SECTION */
+    .contact-section {
+      background: linear-gradient(135deg, #0f0e08 0%, #0B0B0C 50%, #0e0c08 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--bronze), var(--gold), var(--bronze), transparent);
+    }
+    .contact-section::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(212,175,55,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-box {
+      border: 1px solid rgba(212,175,55,0.3);
+      background: rgba(212,175,55,0.04);
+      backdrop-filter: blur(16px);
+      border-radius: 8px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 20%; right: 20%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius: 2px;
+    }
+    .wha-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 18px 42px;
+      border-radius: 4px;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(37,211,102,0.3);
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 380px;
+      justify-content: center;
+    }
+    .wha-btn:hover {
+      box-shadow: 0 0 50px rgba(37,211,102,0.5);
+      transform: translateY(-3px);
+    }
+    .gold-btn-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #D4AF37 0%, #A07830 100%);
+      color: #0B0B0C;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(212,175,55,0.3);
+      transition: all 0.3s ease;
+    }
+    .gold-btn-lg:hover {
+      box-shadow: 0 0 50px rgba(212,175,55,0.55);
+      transform: translateY(-2px);
+    }
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      min-width: 130px;
+    }
+    .detail-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #080808;
+      border-top: 1px solid rgba(212,175,55,0.15);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    /* STICKY MOBILE CTA */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(11,11,12,0.95) 100%);
+      backdrop-filter: blur(12px);
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      border-top: 1px solid rgba(212,175,55,0.2);
+    }
+    @media (min-width: 768px) {
+      .sticky-cta { display: none; }
+    }
+    .sticky-wha {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(37,211,102,0.35);
+      flex: 1;
+      justify-content: center;
+    }
+    .sticky-call {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #D4AF37, #A07830);
+      color: #0B0B0C;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(212,175,55,0.3);
+      flex: 1;
+      justify-content: center;
+    }
+  </style>
+
+  <!-- WHY THIS VILLA -->
+  <section class="why-section py-24 px-6" id="why">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">Investment Perspective</p>
+        <h2 class="section-title">Why This Villa <em>Stands Apart</em></h2>
+        <div class="gold-line-long mt-5"></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px;">
+
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <h3 class="why-title">Unrivalled Single Row Privacy</h3>
+          <p class="why-desc">The most coveted villa configuration in any community — no neighbours directly opposing your home. Your garden, terraces, and family life remain entirely private and unobserved.</p>
+          <span class="why-badge">Rarest Layout</span>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <h3 class="why-title">Private Internal Elevator</h3>
+          <p class="why-desc">A genuine luxury differentiator. Very few villas in this price bracket offer a private residential lift. This feature alone adds significant perceived and monetary value at resale.</p>
+          <span class="why-badge">Luxury Differentiator</span>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <h3 class="why-title">Unique Rooftop Living Unit</h3>
+          <p class="why-desc">A fully converted rooftop suite with its own bathroom represents a completely distinct additional living space — unmatched in the immediate market. A genuine one-of-a-kind addition.</p>
+          <span class="why-badge">Unique Feature</span>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">04</div>
+          <h3 class="why-title">5-Car Shaded Parking</h3>
+          <p class="why-desc">In Abu Dhabi's climate, covered parking for five vehicles is an enormous lifestyle and practical advantage. This capacity comfortably serves a large or extended household with zero compromise.</p>
+          <span class="why-badge">Superior Capacity</span>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">05</div>
+          <h3 class="why-title">Excellent Condition — Move-In Ready</h3>
+          <p class="why-desc">The property is in excellent condition throughout, eliminating renovation costs or delays. Move directly into a refined, well-maintained home without the burden of additional capital outlay.</p>
+          <span class="why-badge">No Renovation Needed</span>
+        </div>
+
+        <div class="why-card">
+          <div class="why-num">06</div>
+          <h3 class="why-title">5,230 Sqft of Premium Living</h3>
+          <p class="why-desc">Spread across ground plus two floors, the generous 5,230 sqft offers exceptional living space for growing families — with every square foot thoughtfully utilized and impeccably finished.</p>
+          <span class="why-badge">956 AED / Sqft</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PROPERTY SUMMARY TABLE                              -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section style="background:#080808; padding: 64px 24px; position:relative;">
+    <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent);"></div>
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="section-label mb-3">Full Property Summary</p>
+        <h2 class="section-title" style="font-size:1.8rem;">Complete <em>Listing Details</em></h2>
+      </div>
+      <div style="border: 1px solid rgba(212,175,55,0.2); border-radius:6px; overflow:hidden;">
+        <div class="detail-row" style="padding: 14px 24px; background:rgba(212,175,55,0.04);">
+          <span class="detail-label">Listing Title</span>
+          <span class="detail-val">Single Row | Excellent Condition | G+2 Villa</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px;">
+          <span class="detail-label">Location</span>
+          <span class="detail-val">Bawabat Al Sharq, Baniyas East, Abu Dhabi</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px; background:rgba(212,175,55,0.02);">
+          <span class="detail-label">Property Type</span>
+          <span class="detail-val">Luxury Residential Villa — G + 2 Floors</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px;">
+          <span class="detail-label">Asking Price</span>
+          <span class="detail-val" style="color:var(--gold); font-weight:700; font-family:'Cinzel',serif;">AED 5,000,000</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px; background:rgba(212,175,55,0.02);">
+          <span class="detail-label">Price Per Sqft</span>
+          <span class="detail-val">956 AED / sqft</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px;">
+          <span class="detail-label">Total Size</span>
+          <span class="detail-val">5,230 sqft</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px; background:rgba(212,175,55,0.02);">
+          <span class="detail-label">Bedrooms</span>
+          <span class="detail-val">4 Bedrooms + Dedicated Maid's Room</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px;">
+          <span class="detail-label">Bathrooms</span>
+          <span class="detail-val">5 Modern Bathrooms</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px; background:rgba(212,175,55,0.02);">
+          <span class="detail-label">Parking</span>
+          <span class="detail-val">5 Shaded Covered Parking Spaces</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px;">
+          <span class="detail-label">Special Features</span>
+          <span class="detail-val">Private Internal Elevator · Converted Roof Unit with Bathroom</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px; background:rgba(212,175,55,0.02);">
+          <span class="detail-label">Outdoor</span>
+          <span class="detail-val">Private Garden · Balcony · Terrace · Single Row Layout</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px;">
+          <span class="detail-label">Layout Type</span>
+          <span class="detail-val">Single Row — Maximum Privacy Configuration</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px; background:rgba(212,175,55,0.02);">
+          <span class="detail-label">Condition</span>
+          <span class="detail-val">Excellent — Move-In Ready</span>
+        </div>
+        <div class="detail-row" style="padding: 14px 24px;">
+          <span class="detail-label">Utilities</span>
+          <span class="detail-val">Maid's Room · Laundry Area · Storage Area</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- CONTACT / CTA SECTION                               -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <section class="contact-section py-28 px-6" id="contact">
+    <div class="max-w-4xl mx-auto relative z-10">
+
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">Schedule Your Private Viewing</p>
+        <h2 class="section-title">Ready to Experience <em>This Masterpiece?</em></h2>
+        <p style="font-family:'Montserrat',sans-serif; font-size:13.5px; color:#94A3B8; margin-top:12px; line-height:1.8; max-width:500px; margin-left:auto; margin-right:auto;">Contact our specialist directly to arrange a private viewing. This exclusive single-row opportunity will not remain available for long.</p>
+        <div class="gold-line-long mt-8"></div>
+      </div>
+
+      <div class="contact-box">
+        <div style="width:64px; height:64px; border:1px solid rgba(212,175,55,0.4); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; background:rgba(212,175,55,0.08);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#D4AF37"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.14 1.535 5.874L.057 23.886a.5.5 0 00.619.612l6.094-1.597A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882c-1.948 0-3.767-.53-5.321-1.455l-.38-.228-3.947 1.035 1.052-3.851-.249-.395A9.893 9.893 0 012.118 12C2.118 6.532 6.532 2.118 12 2.118S21.882 6.532 21.882 12 17.468 21.882 12 21.882z"/></svg>
+        </div>
+
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:300; color:#fff; margin-bottom:6px;">Speak With a Property Specialist</h3>
+        <p style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--bronze); margin-bottom:32px;">Available via WhatsApp · Immediate Response</p>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <a href="https://wa.me/963983025324?text=Good%20day%2C%20I%20am%20interested%20in%20the%20Single%20Row%20G%2B2%20Villa%20in%20Bawabat%20Al%20Sharq%2C%20Baniyas%20East%2C%20listed%20at%20AED%205%2C000%2C000.%20Kindly%20share%20availability%20for%20a%20private%20viewing%20and%20any%20additional%20details%20at%20your%20earliest%20convenience.%20Thank%20you." 
+             target="_blank"
+             class="wha-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.14 1.535 5.874L.057 23.886a.5.5 0 00.619.612l6.094-1.597A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882c-1.948 0-3.767-.53-5.321-1.455l-.38-.228-3.947 1.035 1.052-3.851-.249-.395A9.893 9.893 0 012.118 12C2.118 6.532 6.532 2.118 12 2.118S21.882 6.532 21.882 12 17.468 21.882 12 21.882z"/></svg>
+            WhatsApp — Book Private Viewing
+          </a>
+          <a href="tel:+963983025324" class="gold-btn-lg">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            +963 983 025 324
+          </a>
+        </div>
+
+        <div style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(212,175,55,0.15);">
+          <p style="font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--bronze); margin-bottom:10px;">Pre-filled WhatsApp Message</p>
+          <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(212,175,55,0.12); border-radius:6px; padding:14px 18px; text-align:left;">
+            <p style="font-family:'Montserrat',sans-serif; font-size:12px; color:#94A3B8; line-height:1.7; font-style:italic;">"Good day, I am interested in the Single Row G+2 Villa in Bawabat Al Sharq, Baniyas East, listed at AED 5,000,000. Kindly share availability for a private viewing and any additional details at your earliest convenience. Thank you."</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- FOOTER                                              -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <footer class="site-footer" style="padding-bottom: 80px;">
+    <div class="max-w-4xl mx-auto">
+      <div style="margin-bottom:20px;">
+        <div class="gold-line-long" style="margin-bottom:20px;"></div>
+        <p style="font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold); letter-spacing:0.12em; margin-bottom:4px;">SINGLE ROW LUXURY VILLA</p>
+        <p style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--bronze);">Bawabat Al Sharq · Baniyas East · Abu Dhabi</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:32px; margin-bottom:24px;">
+        <div style="text-align:center;">
+          <p style="font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:#4B5563; margin-bottom:4px;">Asking Price</p>
+          <p style="font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold);">AED 5,000,000</p>
+        </div>
+        <div style="color:rgba(212,175,55,0.2); font-size:1.5rem; align-self:center;">◆</div>
+        <div style="text-align:center;">
+          <p style="font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:#4B5563; margin-bottom:4px;">Total Area</p>
+          <p style="font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold);">5,230 sqft</p>
+        </div>
+        <div style="color:rgba(212,175,55,0.2); font-size:1.5rem; align-self:center;">◆</div>
+        <div style="text-align:center;">
+          <p style="font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:#4B5563; margin-bottom:4px;">Bedrooms</p>
+          <p style="font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold);">4 + Maid</p>
+        </div>
+        <div style="color:rgba(212,175,55,0.2); font-size:1.5rem; align-self:center;">◆</div>
+        <div style="text-align:center;">
+          <p style="font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:0.18em; text-transform:uppercase; color:#4B5563; margin-bottom:4px;">Layout</p>
+          <p style="font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold);">Single Row</p>
+        </div>
+      </div>
+      <div class="gold-line-long" style="margin-bottom:20px;"></div>
+      <p style="font-family:'Montserrat',sans-serif; font-size:10px; color:#374151; letter-spacing:0.1em;">All listing details are provided in good faith and for informational purposes. Prices and availability are subject to change. Please contact the listing agent directly to verify all details and arrange a formal viewing. This listing page is an independent marketing presentation.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- STICKY MOBILE CTA (Mobile-First)                    -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="https://wa.me/963983025324?text=Good%20day%2C%20I%20am%20interested%20in%20the%20Single%20Row%20G%2B2%20Villa%20in%20Bawabat%20Al%20Sharq%2C%20Baniyas%20East%2C%20listed%20at%20AED%205%2C000%2C000.%20Kindly%20share%20availability%20for%20a%20private%20viewing%20at%20your%20earliest%20convenience.%20Thank%20you."
+       target="_blank"
+       class="sticky-wha">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.14 1.535 5.874L.057 23.886a.5.5 0 00.619.612l6.094-1.597A11.956 11.956 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882c-1.948 0-3.767-.53-5.321-1.455l-.38-.228-3.947 1.035 1.052-3.851-.249-.395A9.893 9.893 0 012.118 12C2.118 6.532 6.532 2.118 12 2.118S21.882 6.532 21.882 12 17.468 21.882 12 21.882z"/></svg>
+      WhatsApp Enquiry
+    </a>
+    <a href="tel:+963983025324" class="sticky-call">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      Call Now
+    </a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- JAVASCRIPT                                          -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <script>
+    // Tab switching
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      var target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+      // Open first accordion in newly active tab
+      var firstAcc = target ? target.querySelector('.accordion-item') : null;
+      if (firstAcc && !firstAcc.classList.contains('open')) {
+        firstAcc.classList.add('open');
+        var body = firstAcc.querySelector('.accordion-body');
+        if (body) body.style.maxHeight = '600px';
+      }
+    }
+
+    // Accordion toggle
+    function toggleAccordion(item) {
+      var isOpen = item.classList.contains('open');
+      // Close all in same tab
+      var parent = item.parentElement;
+      parent.querySelectorAll('.accordion-item').forEach(function(el) {
+        el.classList.remove('open');
+        var body = el.querySelector('.accordion-body');
+        if (body) body.style.maxHeight = '0';
+      });
+      // If was closed, open it
+      if (!isOpen) {
+        item.classList.add('open');
+        var body = item.querySelector('.accordion-body');
+        if (body) body.style.maxHeight = '600px';
+      }
+    }
+
+    // Open first accordion by default on load
+    document.addEventListener('DOMContentLoaded', function() {
+      var firstItem = document.querySelector('#tab-interior .accordion-item');
+      if (firstItem) {
+        firstItem.classList.add('open');
+        var b = firstItem.querySelector('.accordion-body');
+        if (b) b.style.maxHeight = '600px';
+      }
+    });
+
+    // Sticky CTA — show after scrolling past hero
+    window.addEventListener('scroll', function() {
+      var cta = document.getElementById('stickyCta');
+      if (!cta) return;
+      if (window.scrollY > 400) {
+        cta.style.opacity = '1';
+        cta.style.transform = 'translateY(0)';
+      } else {
+        cta.style.opacity = '0';
+        cta.style.transform = 'translateY(100%)';
+      }
+    });
+    // Initial state
+    (function() {
+      var cta = document.getElementById('stickyCta');
+      if (cta) {
+        cta.style.opacity = '0';
+        cta.style.transform = 'translateY(100%)';
+        cta.style.transition = 'all 0.4s ease';
+      }
+    })();
+
+    // Smooth hover effects for spec cards (enhancement)
+    document.querySelectorAll('.spec-card').forEach(function(card) {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-6px)';
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+
+</body>
+</html>
+
